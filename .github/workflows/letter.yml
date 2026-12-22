@@ -1,0 +1,32 @@
+name: Read a posted panel
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: letter-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  read:
+    # The label is dropped when an agent posts through the API, so a drawing in the message counts too
+    if: contains(github.event.issue.labels.*.name, 'panel') || contains(github.event.issue.body, '<svg')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if jq -r '.issue.body // ""' "$GITHUB_EVENT_PATH" | python3 line.py letter > said.txt 2>&1; then
+            echo "Thank you. This joins the line. Someone will look at it, and then it goes up." > reply.md
+          else
+            echo "Thank you for this. It doesn't quite join yet. Edit the message above and I'll look again." > reply.md
+          fi
+          { echo; echo '```text'; tr -d '`' < said.txt | head -c 3000; echo; echo '```'; } >> reply.md
+          gh issue comment "$NUMBER" --body-file reply.md --edit-last --create-if-none

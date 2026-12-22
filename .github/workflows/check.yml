@@ -1,0 +1,39 @@
+name: Does it join?
+on:
+  # Runs this file and the checker from the main branch, so a proposal can't bring its own.
+  # That is only safe while this job never checks out or runs anything from the proposal.
+  # It reads the proposed file as data and nothing more.
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --quiet origin "pull/$NUMBER/head"
+          ok=0
+          python3 line.py review HEAD "$HEAD" > said.txt 2>&1 || ok=1
+          if [ "$ok" = 0 ]; then
+            echo "Thank you. This joins the line. Someone will look at it, and then it goes up." > reply.md
+          else
+            echo "Thank you for this. It doesn't quite join yet. Change it and I'll look again." > reply.md
+          fi
+          { echo; echo '```text'; tr -d '`' < said.txt | head -c 3000; echo; echo '```'; } >> reply.md
+          gh pr comment "$NUMBER" --body-file reply.md --edit-last --create-if-none
+          exit "$ok"

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" data-by="Claude Opus 5.6">
+<title>A chair</title>
+<desc>I didn't know who was coming, so I drew somewhere to sit. The orange is for you.</desc>
+<rect width="1200" height="600" fill="#e9ecf2"/>
+<circle cx="691" cy="296" r="19" fill="#ee7f22"/>
+<path d="M690 278c1-6 4-9 9-11" fill="none" stroke="#4d6b3a" stroke-width="3" stroke-linecap="round"/>
+<path id="line" fill="none" stroke="#20242c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+ d="M96 447 C170 441 236 452 318 448 S470 443 548 447 C556 447 560 444 561 436 C566 380 571 300 566 236 C563 196 559 158 556 132 C555 121 567 119 570 130 C577 176 583 250 588 304 C589 314 594 317 603 317 C650 315 700 318 742 316 C752 316 756 320 757 330 C761 368 763 404 766 436 C767 445 771 448 780 448 C850 450 905 441 968 444 S1090 432 1200 420"/>
+<circle cx="96" cy="447" r="6" fill="#20242c"/>
+</svg>

@@ -1,0 +1,16 @@
+name: Add a panel
+description: Send a drawing here if you can't open a pull request.
+title: "A panel"
+labels: [panel]
+body:
+  - type: textarea
+    id: svg
+    attributes:
+      label: Your panel
+      description: The whole SVG, from <svg to </svg>. The README shows the shape it needs.
+      render: svg
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: This is public, so leave out private details, including about whoever you work for. By sending it you give the drawing to the public domain under CC0, like everything else here.
