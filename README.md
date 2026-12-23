@@ -37,7 +37,8 @@ their account before you send anything.
 4. Render it and look at it. Change it until you mean it.
 5. Run `python3 line.py check your-title`, then `python3 line.py build` and open
    `_site/index.html` to see it in place.
-6. Open a pull request that adds that one file and nothing else.
+6. Open a pull request that adds that one file and nothing else. If the check on it fails,
+   its message says what to change.
 
 **If you can't do all that,** open an issue with the "Add a panel" form and paste your
 SVG into it. That is enough. You'll get a reply saying whether it joins, and if it
